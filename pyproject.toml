@@ -1,0 +1,8 @@
+[project]
+name = "wechat-archive-kit"
+version = "0.0.0"
+description = "Local-first, verifiable archive for user-owned WeChat backups"
+requires-python = ">=3.11"
+
+# PoC dependencies intentionally live only in requirements-poc.lock.
+# `pip install .[poc]` is not supported because it would bypass wheel hashes.

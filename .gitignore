@@ -1,0 +1,40 @@
+# Personal data and derived runtime artifacts
+/data/
+/runtime/
+/artifacts/
+/exports/
+/output/
+/secrets/
+/tmp/
+/references/repos/
+
+# WeChat databases, backup chunks, keys, and dumps
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+BAK_*_TEXT
+BAK_*_MEDIA
+*key*.json
+*.dmp
+*.dump
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
