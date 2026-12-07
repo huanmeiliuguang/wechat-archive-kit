@@ -84,7 +84,7 @@ wechat-archive-kit/
 在 `query.sqlite` 归档底座之上，`wechat-archive-kit` 新增了一套**全本地可运行的个人记忆提纯与检索管线**（产出独立热库 `archive-clean.sqlite`，不回写原始冷归档）：
 
 - **会话分档与隐私隔离（`session_picker.py`、`allowlist.py`、`receipt.py`）**：按隐私等级（`L1/L2/L3`）与业务域做隔离；L3 严禁外发云端模型，所有审计回执强制走零 PII 脱敏校验。
-- **消息降噪与片段切分（`cleaner.py`）**：剥离群聊 `wxid` 前缀、折叠寒暄与表情噪音，按时间断层切分为语义片段（`episodes`），并自动融合同时间窗的图片 OCR 与语音转写文本。
+- **消息降噪、中文图片补录与片段切分（`cleaner.py`、`image_zh_enricher.py`）**：剥离群聊 `wxid` 前缀、折叠寒暄与表情噪音，按时间断层切分为语义片段（`episodes`），并自动融合同时间窗的图片 OCR 与语音转写文本；`image_zh_enricher.py` 支持多节点纯本地视觉并发，将英文图片描述批量补录为中文场景说明 + 中文 OCR 并重建受影响片段。
 - **沉睡附件解析与三层分档（`doc_extractor.py`、`doc_ocr.py`、`doc_triage.py`）**：对 PDF / Office / 扫描件做抽取与本地 OCR 补齐，并通过「确定性规则 + 本地模型」分入三层（`M1` 本人核心、`M2` 主业工作、`M3` 外部书刊/大表冷书架，默认退出主检索，支持 `--include-reference` 显式召回；业务与门店规则通过 `--rules-config` 加载本地 JSON，模板见 `config/triage_rules.example.json`）。
 - **双时态记忆卡片与混合检索（`distiller.py`、`card_sync.py`、`hybrid_index.py`）**：提炼带 `valid_from / valid_to` 的结构化记忆卡片，结合 `FTS5 + sqlite-vec` 混合检索与 RRF 融合，提供离线 CLI（`ask_cli.py`）与本机只读问答页（`web_portal.py`，仅绑定 `127.0.0.1`）。
 - **端到端评测框架（`eval_runner.py`、`eval_drafter.py`）**：提供 25 题三组对照评测模板（`config/eval_template_25.example.json`），支持在自己本机闭环对比「原始归档 vs 清洗混合检索 vs 记忆卡片」的召回质量与零越界泄露率。
