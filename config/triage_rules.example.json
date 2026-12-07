@@ -1,0 +1,41 @@
+{
+  "schema_version": "doc-triage-rules-v1",
+  "notes": "Customize with your own company names, branch keywords, or domain book patterns (keep private configs outside Git).",
+  "work_hr_keywords": [
+    "社会保险",
+    "排班",
+    "考勤",
+    "入职",
+    "劳动合同",
+    "花名册"
+  ],
+  "work_ops_keywords": [
+    "采购合同",
+    "报价单",
+    "设备彩页",
+    "供货协议",
+    "营业额",
+    "财务报表"
+  ],
+  "work_branch_abbreviations": [
+    "hq",
+    "branch01"
+  ],
+  "invoice_corp_buyer_keywords": [
+    "有限公司",
+    "有限责任公司",
+    "集团"
+  ],
+  "domain_book_keywords": [
+    "行业手册",
+    "临床指南"
+  ],
+  "reference_book_keywords": [
+    "电子书",
+    "教材",
+    "合订本",
+    "白皮书",
+    "研报",
+    "说明书"
+  ]
+}

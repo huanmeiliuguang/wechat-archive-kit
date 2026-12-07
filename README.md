@@ -63,16 +63,47 @@ wechat-archive-kit/
 │   ├── experiments/      # 官方备份拆包、Packed CAS、双源合库与 PC 本地适配
 │   ├── storage/          # 权威归档库、Schema 迁移与内容寻址存储 (CAS)
 │   ├── query/            # 统一查询、身份/媒体投影、agent-context 与 local-ui
+│   ├── memory/           # Layer-4 个人记忆层：清洗、附件抽取/OCR、三层分档、双时态卡片、混合检索与评测
 │   ├── analysis/         # 媒体盘点、拓扑统计与只读验证合同
 │   ├── security/         # 本机 DPAPI keyring 封装
 │   ├── cli.py            # 统一 CLI 入口
 │   └── verification.py   # 快照与物化 Fail-Closed 校验器
+├── config/               # 零个人数据模板：本地模型路由白名单、附件分档规则、25 题评测模板
 ├── scripts/              # Windows PowerShell 封装脚本与阶段性运行入口
 ├── tests/                # 合成数据单元测试（不依赖任何真实个人数据）
 ├── .env.example          # 本机环境变量模板（复制为 .env.local 使用）
 ├── pyproject.toml
 ├── requirements-poc.lock # 锁定依赖与 wheel 哈希
 └── LICENSE
+```
+
+---
+
+## Layer-4 个人记忆层（`src/wechat_archive/memory/`）
+
+在 `query.sqlite` 归档底座之上，`wechat-archive-kit` 新增了一套**全本地可运行的个人记忆提纯与检索管线**（产出独立热库 `archive-clean.sqlite`，不回写原始冷归档）：
+
+- **会话分档与隐私隔离（`session_picker.py`、`allowlist.py`、`receipt.py`）**：按隐私等级（`L1/L2/L3`）与业务域做隔离；L3 严禁外发云端模型，所有审计回执强制走零 PII 脱敏校验。
+- **消息降噪与片段切分（`cleaner.py`）**：剥离群聊 `wxid` 前缀、折叠寒暄与表情噪音，按时间断层切分为语义片段（`episodes`），并自动融合同时间窗的图片 OCR 与语音转写文本。
+- **沉睡附件解析与三层分档（`doc_extractor.py`、`doc_ocr.py`、`doc_triage.py`）**：对 PDF / Office / 扫描件做抽取与本地 OCR 补齐，并通过「确定性规则 + 本地模型」分入三层（`M1` 本人核心、`M2` 主业工作、`M3` 外部书刊/大表冷书架，默认退出主检索，支持 `--include-reference` 显式召回；业务与门店规则通过 `--rules-config` 加载本地 JSON，模板见 `config/triage_rules.example.json`）。
+- **双时态记忆卡片与混合检索（`distiller.py`、`card_sync.py`、`hybrid_index.py`）**：提炼带 `valid_from / valid_to` 的结构化记忆卡片，结合 `FTS5 + sqlite-vec` 混合检索与 RRF 融合，提供离线 CLI（`ask_cli.py`）与本机只读问答页（`web_portal.py`，仅绑定 `127.0.0.1`）。
+- **端到端评测框架（`eval_runner.py`、`eval_drafter.py`）**：提供 25 题三组对照评测模板（`config/eval_template_25.example.json`），支持在自己本机闭环对比「原始归档 vs 清洗混合检索 vs 记忆卡片」的召回质量与零越界泄露率。
+
+```bash
+# 运行 Layer-4 记忆层合成数据单测（零个人数据依赖）
+PYTHONPATH=src python3 -m pytest -q tests/test_memory_*.py
+
+# 示例：使用本地自定义分档规则执行附件三层分档
+PYTHONPATH=src python3 -m wechat_archive.memory.doc_triage \
+  --db ./work/memory/archive-clean.sqlite \
+  --rules-config ./work/memory/triage_rules.local.json \
+  --rule-only
+
+# 示例：本机离线检索（纯关键词兜底，零推理依赖）
+PYTHONPATH=src python3 -m wechat_archive.memory.ask_cli \
+  --db ./work/memory/archive-clean.sqlite \
+  --query "你的检索问题" \
+  --retrieval-only
 ```
 
 ---
