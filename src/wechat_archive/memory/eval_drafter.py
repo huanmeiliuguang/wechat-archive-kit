@@ -210,7 +210,7 @@ def draft_eval_25(
                 raise RuntimeError("no_local_trusted_endpoint_for_drafter")
             ep_cfg = dec.endpoint
         chosen_model = ep_cfg.model
-        sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/aaroncraft/secrets/secrets.env")
+        sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/wechat-archive/secrets.env")
         api_key = load_secrets_subset(sec_p, {ep_cfg.api_key_env}).get(ep_cfg.api_key_env) if ep_cfg.api_key_env else None
         draft_fn = lambda ctx, hint: _call_local_draft(
             allowlist=al, endpoint_id=ep_cfg.id, api_key=api_key, context_text=ctx, focus_hint=hint

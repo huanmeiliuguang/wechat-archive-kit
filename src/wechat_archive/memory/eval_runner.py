@@ -153,7 +153,7 @@ def run_eval(
         if dec.mode != "inference" or dec.endpoint is None:
             raise RuntimeError("no_local_trusted_endpoint_for_eval")
         judge_ep = dec.endpoint
-    sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/aaroncraft/secrets/secrets.env")
+    sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/wechat-archive/secrets.env")
     api_key = load_secrets_subset(sec_p, {judge_ep.api_key_env}).get(judge_ep.api_key_env) if judge_ep.api_key_env else None
 
     arms = ["arm1_clean_hybrid_only", "arm2_full_mvp"]

@@ -266,7 +266,7 @@ def run_scanned_pdf_ocr(
             allowlist_path,
             hard_concurrency_caps={"spark-cluster-ds1017": 4},
         )
-        sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/aaroncraft/secrets/secrets.env")
+        sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/wechat-archive/secrets.env")
         if endpoint_pool:
             pool_specs = endpoint_pool
         elif endpoint_id:

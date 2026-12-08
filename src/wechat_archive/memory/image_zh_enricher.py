@@ -306,7 +306,7 @@ def run_image_enrichment(
             "elapsed_sec": round(time.time() - t0, 2),
         }
 
-    sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/aaroncraft/secrets/secrets.env")
+    sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/wechat-archive/secrets.env")
     wanted_keys = {ep.api_key_env for ep in endpoints if ep.api_key_env}
     secrets_map = load_secrets_subset(sec_p, wanted_keys) if wanted_keys else {}
 

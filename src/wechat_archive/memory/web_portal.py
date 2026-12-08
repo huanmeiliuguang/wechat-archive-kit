@@ -760,7 +760,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--db", required=True, help="Path to archive-clean.sqlite")
     parser.add_argument("--cards-dir", default=None, help="Optional Markdown cards/ directory for one-click sync")
     parser.add_argument("--allowlist", default=None, help="Path to inference_allowlist.json (local_trusted only)")
-    parser.add_argument("--secrets", default=None, help="Path to secrets.env (defaults to ~/.config/aaroncraft/secrets/secrets.env)")
+    parser.add_argument("--secrets", default=None, help="Path to secrets.env (defaults to ~/.config/wechat-archive/secrets.env)")
     parser.add_argument("--embed-url", default=None, help="Optional local embedding endpoint")
     parser.add_argument("--rerank-url", default=None, help="Optional local rerank endpoint")
     parser.add_argument("--host", default=DEFAULT_HOST, help="Private bind IP (loopback/LAN/Tailscale only; refuses 0.0.0.0)")

@@ -523,7 +523,7 @@ def run_doc_triage(
                 ep = dec.endpoint
             if ep.trust_zone != "local_trusted":
                 raise RuntimeError("refuse_non_local_endpoint_for_doc_triage")
-            sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/aaroncraft/secrets/secrets.env")
+            sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/wechat-archive/secrets.env")
             api_key = load_secrets_subset(sec_p, {ep.api_key_env}).get(ep.api_key_env) if ep.api_key_env else None
             workers = min(max_workers or ep.max_concurrency, ep.max_concurrency)
             used_model = f"{ep.id}:{ep.model}x{workers}"

@@ -286,7 +286,7 @@ def answer_query(
             allow_cloud_fallback=allow_cloud_fallback,
         )
 
-    sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/aaroncraft/secrets/secrets.env")
+    sec_p = Path(secrets_path) if secrets_path else (Path.home() / ".config/wechat-archive/secrets.env")
     last_err = "no_healthy_allowlisted_endpoint"
     for ep_cfg in candidates:
         api_key = load_secrets_subset(sec_p, {ep_cfg.api_key_env}).get(ep_cfg.api_key_env) if ep_cfg.api_key_env else None

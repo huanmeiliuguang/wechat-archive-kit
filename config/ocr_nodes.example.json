@@ -1,0 +1,24 @@
+{
+  "schema_version": "ocr-nodes-v1",
+  "model": "Qwen3.8-Flash-Next",
+  "nodes": [
+    {
+      "port": 18897,
+      "remote_port": 8897,
+      "ssh_alias": "local-gpu-node-1",
+      "provider": "qwen-node-1",
+      "capacity": 8,
+      "enabled": true,
+      "notes": "Replace ssh_alias with an alias from your local ~/.ssh/config pointing to a trusted LAN/Tailscale GPU node."
+    },
+    {
+      "port": 18898,
+      "remote_port": 8897,
+      "ssh_alias": "local-gpu-node-2",
+      "provider": "qwen-node-2",
+      "capacity": 8,
+      "enabled": false,
+      "notes": "Optional second local GPU node for parallel OCR throughput."
+    }
+  ]
+}

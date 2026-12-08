@@ -68,8 +68,8 @@ wechat-archive-kit/
 │   ├── security/         # 本机 DPAPI keyring 封装
 │   ├── cli.py            # 统一 CLI 入口
 │   └── verification.py   # 快照与物化 Fail-Closed 校验器
-├── config/               # 零个人数据模板：本地模型路由白名单、附件分档规则、25 题评测模板
-├── scripts/              # Windows PowerShell 封装脚本与阶段性运行入口
+├── config/               # 零个人数据模板：本地模型路由白名单、多节点 OCR 拓扑、附件分档规则、25 题评测模板
+├── scripts/              # Windows PowerShell 封装脚本、本地多模态图片 OCR 筛选与多节点并发脚本
 ├── tests/                # 合成数据单元测试（不依赖任何真实个人数据）
 ├── .env.example          # 本机环境变量模板（复制为 .env.local 使用）
 ├── pyproject.toml
@@ -88,6 +88,7 @@ wechat-archive-kit/
 - **沉睡附件解析与三层分档（`doc_extractor.py`、`doc_ocr.py`、`doc_triage.py`）**：对 PDF / Office / 扫描件做抽取与本地 OCR 补齐，并通过「确定性规则 + 本地模型」分入三层（`M1` 本人核心、`M2` 主业工作、`M3` 外部书刊/大表冷书架，默认退出主检索，支持 `--include-reference` 显式召回；业务与门店规则通过 `--rules-config` 加载本地 JSON，模板见 `config/triage_rules.example.json`）。
 - **双时态记忆卡片与混合检索（`distiller.py`、`card_sync.py`、`hybrid_index.py`）**：提炼带 `valid_from / valid_to` 的结构化记忆卡片，结合 `FTS5 + sqlite-vec` 混合检索与 RRF 融合，提供离线 CLI（`ask_cli.py`）与本机只读问答页（`web_portal.py`，仅绑定 `127.0.0.1`）。
 - **端到端评测框架（`eval_runner.py`、`eval_drafter.py`）**：提供 25 题三组对照评测模板（`config/eval_template_25.example.json`），支持在自己本机闭环对比「原始归档 vs 清洗混合检索 vs 记忆卡片」的召回质量与零越界泄露率。
+- **本地多模态图片 OCR 补录脚本（`scripts/archive-image-ocr-windows.ps1`、`scripts/archive_media_ocr.py`、`scripts/archive_qwen_ocr.py`）**：先用 Windows 本地 WinRT 中文 OCR 粗筛发票/中文长图/文档图，再通过纯本地 OpenAI 兼容网关或 loopback SSH 隧道多节点（节点拓扑见 `config/ocr_nodes.example.json`）做长图切片、去重拼接与版本化入库，默认 fail-closed 拦截任何公网端点。
 
 ```bash
 # 运行 Layer-4 记忆层合成数据单测（零个人数据依赖）
